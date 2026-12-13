@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics Final Grade Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-row">
+      <div>
+        <h1>Physics Final Grade Calculator</h1>
+        <p>Syllabus-weighted grade &amp; target solver with Midterm MC replacement</p>
+      </div>
+      <button id="resetBtn" class="btn btn-secondary" type="button">Reset Defaults</button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- LEFT COLUMN: COURSEWORK, MIDTERMS & SYLLABUS -->
+    <div class="left-column">
+      <!-- Non-Exam Coursework -->
+      <section class="card">
+        <div class="card-title-row">
+          <h2>Coursework &amp; Weights</h2>
+          <span id="weightSumBadge" class="status-badge ok">Total: 100%</span>
+        </div>
+
+        <div class="coursework-row">
+          <div class="form-group">
+            <label for="discScore">Discussion &amp; Reading (%)</label>
+            <input type="number" id="discScore" value="87.18" min="0" max="150" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="wDisc">Weight (%)</label>
+            <input type="number" id="wDisc" value="5" min="0" max="100" step="0.5" />
+          </div>
+        </div>
+
+        <div class="coursework-row">
+          <div class="form-group">
+            <label for="studioScore">Studio (%)</label>
+            <input type="number" id="studioScore" value="93.75" min="0" max="150" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="wStudio">Weight (%)</label>
+            <input type="number" id="wStudio" value="25" min="0" max="100" step="0.5" />
+          </div>
+        </div>
+
+        <div class="coursework-row">
+          <div class="form-group">
+            <label for="hwScore">Homework (%)</label>
+            <input type="number" id="hwScore" value="100" min="0" max="150" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="wHw">Weight (%)</label>
+            <input type="number" id="wHw" value="10" min="0" max="100" step="0.5" />
+          </div>
+        </div>
+
+        <div class="three-col-grid">
+          <div class="form-group">
+            <label for="wM1">Exam 1 Wt (%)</label>
+            <input type="number" id="wM1" value="15" min="0" max="100" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="wM2">Exam 2 Wt (%)</label>
+            <input type="number" id="wM2" value="15" min="0" max="100" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="wM3">Exam 3 Wt (%)</label>
+            <input type="number" id="wM3" value="15" min="0" max="100" step="0.5" />
+          </div>
+        </div>
+
+        <div class="coursework-row">
+          <div class="form-group">
+            <label for="wFinal">Final Exam Weight (%)</label>
+            <input type="number" id="wFinal" value="15" min="0" max="100" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="extraCredit">Extra Credit (% pts)</label>
+            <input type="number" id="extraCredit" value="0" min="0" max="50" step="0.1" />
+          </div>
+        </div>
+
+        <div id="normalizeBanner" class="message-warn hidden">
+          <span>Course weights sum to <strong id="weightSumText">100%</strong>.</span>
+          <button id="normalizeBtn" class="btn btn-primary btn-small" type="button">Normalize to 100%</button>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="form-group" id="globalSplitGroup">
+          <label for="globalMcqShare">Midterm Multiple Choice Share (%)</label>
+          <input type="number" id="globalMcqShare" value="50" min="0" max="100" step="1" />
+        </div>
+
+        <label class="checkbox-row no-margin">
+          <input type="checkbox" id="perExamSplitToggle" />
+          <span>Customize MC / FRQ split per exam</span>
+        </label>
+      </section>
+
+      <!-- Midterm Scores (MC & FRQ) -->
+      <section class="card">
+        <h2>Midterm Scores (MC Replaced, FRQ Kept)</h2>
+
+        <!-- Exam 1 -->
+        <div class="section-input-group" id="boxM1">
+          <div class="item-header">
+            <strong>Exam 1</strong>
+            <span class="boost-tag hidden" id="boostM1">+0.00% pts</span>
+          </div>
+          <div class="three-col-grid">
+            <div class="form-group">
+              <label for="m1Mcq">MC Score (%)</label>
+              <input type="number" id="m1Mcq" value="52" min="0" max="100" step="0.5" />
+            </div>
+            <div class="form-group">
+              <label for="m1Frq">FRQ Score (%)</label>
+              <input type="number" id="m1Frq" value="52" min="0" max="100" step="0.5" />
+            </div>
+            <div class="form-group split-override hidden">
+              <label for="m1McqShare">MC Share (%)</label>
+              <input type="number" id="m1McqShare" value="50" min="0" max="100" step="1" />
+            </div>
+          </div>
+          <div class="item-footer">
+            <span>Original: <strong id="m1OrigTotal">52.0%</strong></span>
+            <span>Effective: <strong id="m1EffTotal">52.0%</strong></span>
+          </div>
+        </div>
+
+        <!-- Exam 2 -->
+        <div class="section-input-group" id="boxM2">
+          <div class="item-header">
+            <strong>Exam 2</strong>
+            <span class="boost-tag hidden" id="boostM2">+0.00% pts</span>
+          </div>
+          <div class="three-col-grid">
+            <div class="form-group">
+              <label for="m2Mcq">MC Score (%)</label>
+              <input type="number" id="m2Mcq" value="52" min="0" max="100" step="0.5" />
+            </div>
+            <div class="form-group">
+              <label for="m2Frq">FRQ Score (%)</label>
+              <input type="number" id="m2Frq" value="52" min="0" max="100" step="0.5" />
+            </div>
+            <div class="form-group split-override hidden">
+              <label for="m2McqShare">MC Share (%)</label>
+              <input type="number" id="m2McqShare" value="50" min="0" max="100" step="1" />
+            </div>
+          </div>
+          <div class="item-footer">
+            <span>Original: <strong id="m2OrigTotal">52.0%</strong></span>
+            <span>Effective: <strong id="m2EffTotal">52.0%</strong></span>
+          </div>
+        </div>
+
+        <!-- Exam 3 -->
+        <div class="section-input-group no-margin" id="boxM3">
+          <div class="item-header">
+            <strong>Exam 3</strong>
+            <span class="boost-tag hidden" id="boostM3">+0.00% pts</span>
+          </div>
+          <div class="three-col-grid">
+            <div class="form-group">
+              <label for="m3Mcq">MC Score (%)</label>
+              <input type="number" id="m3Mcq" value="51" min="0" max="100" step="0.5" />
+            </div>
+            <div class="form-group">
+              <label for="m3Frq">FRQ Score (%)</label>
+              <input type="number" id="m3Frq" value="51" min="0" max="100" step="0.5" />
+            </div>
+            <div class="form-group split-override hidden">
+              <label for="m3McqShare">MC Share (%)</label>
+              <input type="number" id="m3McqShare" value="50" min="0" max="100" step="1" />
+            </div>
+          </div>
+          <div class="item-footer">
+            <span>Original: <strong id="m3OrigTotal">51.0%</strong></span>
+            <span>Effective: <strong id="m3EffTotal">51.0%</strong></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: PROJECTED GRADE, SLIDERS & SOLVER -->
+    <div class="right-column">
+      <section class="card">
+        <div class="results-header">
+          <div>
+            <span class="summary-label">Projected Overall Course Grade</span>
+            <div class="grade-display">
+              <span id="finalCourseGrade" class="big-grade">72.45%</span>
+              <span id="letterGradeBadge" class="letter-tag">C</span>
+            </div>
+          </div>
+          <div class="scale-note">No minus grades</div>
+        </div>
+
+        <div class="metrics-bar">
+          <span>No Replacement: <strong id="baselineGrade">72.45%</strong></span>
+          <span>MC Replacement Gain: <strong id="totalBoost" class="text-green">+0.00%</strong></span>
+          <span>Final Exam Score: <strong id="rawFinalScore">75.00%</strong></span>
+        </div>
+
+        <div class="day-presets">
+          <button class="day-preset active" data-tab="simulator" type="button">What-If Section Sliders</button>
+          <button class="day-preset" data-tab="solver" type="button">Target Grade Solver</button>
+        </div>
+
+        <!-- TAB 1: WHAT-IF SLIDERS -->
+        <div id="tab-simulator" class="tab-content active">
+          <div class="sub-header-row">
+            <h3>Final Exam Topic Breakdown</h3>
+            <span id="finalSectionSumBadge" class="status-badge ok">Final Split: 100%</span>
+          </div>
+          <p class="helper-text">
+            Adjust your expected final exam score and share for each topic group. Exam 1–3 sections replace that exam's MC score if higher.
+          </p>
+
+          <!-- Final Section 1 -->
+          <div class="slider-group section-input-group">
+            <div class="slider-header">
+              <label for="f1Score">Final: Exam 1 Material</label>
+              <div class="slider-controls">
+                <span>Share:</span>
+                <input type="number" id="f1Weight" class="weight-mini" value="25" min="0" max="100" step="1" />%
+                <strong class="score-readout" id="f1ScoreVal">75%</strong>
+              </div>
+            </div>
+            <input type="range" id="f1Score" min="0" max="100" value="75" step="1" />
+            <div class="item-footer">
+              <span>Exam 1 MC: <strong id="refM1Mcq">52%</strong></span>
+              <span id="f1Status" class="status-text active">Replaces E1 MC</span>
+            </div>
+          </div>
+
+          <!-- Final Section 2 -->
+          <div class="slider-group section-input-group">
+            <div class="slider-header">
+              <label for="f2Score">Final: Exam 2 Material</label>
+              <div class="slider-controls">
+                <span>Share:</span>
+                <input type="number" id="f2Weight" class="weight-mini" value="25" min="0" max="100" step="1" />%
+                <strong class="score-readout" id="f2ScoreVal">75%</strong>
+              </div>
+            </div>
+            <input type="range" id="f2Score" min="0" max="100" value="75" step="1" />
+            <div class="item-footer">
+              <span>Exam 2 MC: <strong id="refM2Mcq">52%</strong></span>
+              <span id="f2Status" class="status-text active">Replaces E2 MC</span>
+            </div>
+          </div>
+
+          <!-- Final Section 3 -->
+          <div class="slider-group section-input-group">
+            <div class="slider-header">
+              <label for="f3Score">Final: Exam 3 Material</label>
+              <div class="slider-controls">
+                <span>Share:</span>
+                <input type="number" id="f3Weight" class="weight-mini" value="25" min="0" max="100" step="1" />%
+                <strong class="score-readout" id="f3ScoreVal">75%</strong>
+              </div>
+            </div>
+            <input type="range" id="f3Score" min="0" max="100" value="75" step="1" />
+            <div class="item-footer">
+              <span>Exam 3 MC: <strong id="refM3Mcq">51%</strong></span>
+              <span id="f3Status" class="status-text active">Replaces E3 MC</span>
+            </div>
+          </div>
+
+          <!-- Final Section 4 (New / Other) -->
+          <div class="slider-group section-input-group no-margin">
+            <div class="slider-header">
+              <label for="f4Score">Final: New / Post-Exam 3 Material</label>
+              <div class="slider-controls">
+                <span>Share:</span>
+                <input type="number" id="f4Weight" class="weight-mini" value="25" min="0" max="100" step="1" />%
+                <strong class="score-readout" id="f4ScoreVal">75%</strong>
+              </div>
+            </div>
+            <input type="range" id="f4Score" min="0" max="100" value="75" step="1" />
+            <div class="item-footer">
+              <span>Set share to 0% if final is 100% Exams 1–3</span>
+              <span class="status-text">Final Only (No MC Replace)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: TARGET GRADE SOLVER -->
+        <div id="tab-solver" class="tab-content">
+          <h3>Target Grade Solver</h3>
+          <p class="helper-text">
+            Pick a target letter grade or enter a percentage to see what you need on the final exam.
+          </p>
+
+          <div class="form-group">
+            <label for="targetCourseGrade">Target Overall Grade (%)</label>
+            <input type="number" id="targetCourseGrade" value="80" min="0" max="100" step="0.5" />
+          </div>
+
+          <div class="button-row preset-row">
+            <button type="button" class="btn btn-secondary btn-small preset-grade" data-grade="90">A (90%)</button>
+            <button type="button" class="btn btn-secondary btn-small preset-grade" data-grade="87">B+ (87%)</button>
+            <button type="button" class="btn btn-secondary btn-small preset-grade" data-grade="80">B (80%)</button>
+            <button type="button" class="btn btn-secondary btn-small preset-grade" data-grade="77">C+ (77%)</button>
+            <button type="button" class="btn btn-secondary btn-small preset-grade" data-grade="70">C (70%)</button>
+            <button type="button" class="btn btn-secondary btn-small preset-grade" data-grade="67">D+ (67%)</button>
+            <button type="button" class="btn btn-secondary btn-small preset-grade" data-grade="60">D (60%)</button>
+          </div>
+
+          <div id="solverResults" class="solver-results">
+            <!-- Populated by main.js -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
